@@ -3,177 +3,330 @@
   "type": "device",
   "name": "Optymo Belfort",
   "description": {
-    "en": "Réseau de Belfort",
-    "fr": "Intégration Optymo Belfort pour Gladys Assistant.",
-    "de": "Optymo Belfort-Integration für Gladys Assistant.",
-    "es": "Integración de Optymo Belfort para Gladys Assistant."
+    "en": "Next buses of the Optymo network in Belfort, as sensors and scenes",
+    "fr": "Prochains bus du réseau Optymo de Belfort : capteurs, scènes et widget",
+    "de": "Nächste Busse des Optymo-Netzes in Belfort: Sensoren, Szenen, Widget",
+    "es": "Próximos autobuses de la red Optymo de Belfort: sensores, escenas, widget"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-optymo-belfort:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-optymo-belfort/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the code of your Optymo stop (see the Optymo real-time map). No account, no API key.",
+        "fr": "Saisissez le code de votre arrêt Optymo (voir la carte temps réel Optymo). Pas de compte, pas de clé d'API.",
+        "de": "Geben Sie den Code Ihrer Optymo-Haltestelle ein (siehe Optymo-Echtzeitkarte). Kein Konto, kein API-Schlüssel.",
+        "es": "Introduzca el código de su parada Optymo (véase el mapa en tiempo real de Optymo). Sin cuenta ni clave de API."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://siv.optymo.fr/",
+          "label": {
+            "en": "Optymo real-time map",
+            "fr": "Carte temps réel Optymo",
+            "de": "Optymo-Echtzeitkarte",
+            "es": "Mapa en tiempo real de Optymo"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "stop",
+      "type": "string",
+      "label": {
+        "en": "Stop code",
+        "fr": "Code de l'arrêt",
+        "de": "Haltestellencode",
+        "es": "Código de la parada"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Code of the stop, as in the Optymo page address (ar=...), e.g. gare.",
+        "fr": "Code de l'arrêt, tel que dans l'adresse de la page Optymo (ar=...), ex. gare.",
+        "de": "Code der Haltestelle wie in der Optymo-Seitenadresse (ar=...), z. B. gare.",
+        "es": "Código de la parada, como en la dirección de la página Optymo (ar=...), p. ej. gare."
+      },
+      "placeholder": {
+        "en": "e.g. gare",
+        "fr": "ex. gare",
+        "de": "z. B. gare",
+        "es": "p. ej. gare"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": "gare"
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "line",
+      "type": "string",
+      "label": {
+        "en": "Line (optional)",
+        "fr": "Ligne (facultatif)",
+        "de": "Linie (optional)",
+        "es": "Línea (opcional)"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "Only follow this line at the stop. Leave empty for every line.",
+        "fr": "Ne suivre que cette ligne à l'arrêt. Vide = toutes les lignes.",
+        "de": "Nur diese Linie an der Haltestelle verfolgen. Leer = alle Linien.",
+        "es": "Seguir solo esta línea en la parada. Vacío = todas las líneas."
+      },
+      "placeholder": {
+        "en": "e.g. 2",
+        "fr": "ex. 2",
+        "de": "z. B. 2",
+        "es": "p. ej. 2"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": ""
+    },
+    {
+      "key": "alert_minutes",
+      "type": "number",
+      "label": {
+        "en": "Alert threshold (min)",
+        "fr": "Seuil d'alerte (min)",
+        "de": "Alarmschwelle (Min.)",
+        "es": "Umbral de alerta (min)"
+      },
+      "description": {
+        "en": "The “Bus approaching” trigger fires when the next bus is this close.",
+        "fr": "Le déclencheur « Bus en approche » part quand le prochain bus est aussi proche.",
+        "de": "Der Auslöser „Bus naht“ wird ausgelöst, wenn der nächste Bus so nah ist.",
+        "es": "El disparador «Autobús próximo» se activa cuando el siguiente autobús está así de cerca."
+      },
+      "required": false,
+      "default": 5,
+      "min": 1,
+      "max": 60
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the stop is polled, in seconds (one minute minimum).",
+        "fr": "Fréquence d'interrogation de l'arrêt, en secondes (une minute minimum).",
+        "de": "Wie oft die Haltestelle abgefragt wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de consulta de la parada, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_stop",
+      "label": {
+        "en": "Test the stop",
+        "fr": "Tester l'arrêt",
+        "de": "Haltestelle testen",
+        "es": "Probar la parada"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "bus_approaching",
+      "label": {
+        "en": "Bus approaching",
+        "fr": "Bus en approche",
+        "de": "Bus naht",
+        "es": "Autobús próximo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The next bus of the followed stop is within the alert threshold.",
+        "fr": "Le prochain bus de l'arrêt suivi est dans le seuil d'alerte.",
+        "de": "Der nächste Bus der verfolgten Haltestelle liegt innerhalb der Alarmschwelle.",
+        "es": "El próximo autobús de la parada seguida está dentro del umbral de alerta."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "stop",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Direction",
+            "de": "Richtung",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes left",
+            "fr": "Minutes restantes",
+            "de": "Verbleibende Minuten",
+            "es": "Minutos restantes"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "get_next_departure",
+      "label": {
+        "en": "Get the next bus",
+        "fr": "Obtenir le prochain bus",
+        "de": "Nächsten Bus abrufen",
+        "es": "Obtener el próximo autobús"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Look up the next bus of a stop (default: the configured one).",
+        "fr": "Cherche le prochain bus d'un arrêt (par défaut : celui configuré).",
+        "de": "Sucht den nächsten Bus einer Haltestelle (Standard: die konfigurierte).",
+        "es": "Busca el próximo autobús de una parada (por defecto, la configurada)."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "stop",
+          "type": "string",
+          "label": {
+            "en": "Stop code",
+            "fr": "Code de l'arrêt",
+            "de": "Haltestellencode",
+            "es": "Código de la parada"
+          },
+          "required": false
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          },
+          "required": false
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Bus found",
+            "fr": "Bus trouvé",
+            "de": "Bus gefunden",
+            "es": "Autobús encontrado"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes left",
+            "fr": "Minutes restantes",
+            "de": "Verbleibende Minuten",
+            "es": "Minutos restantes"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Direction",
+            "de": "Richtung",
+            "es": "Destino"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "next_departures",
+      "label": {
+        "en": "Next buses",
+        "fr": "Prochains bus",
+        "de": "Nächste Busse",
+        "es": "Próximos autobuses"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Next passages at the configured Optymo stop.",
+        "fr": "Prochains passages à l'arrêt Optymo configuré.",
+        "de": "Nächste Abfahrten an der konfigurierten Optymo-Haltestelle.",
+        "es": "Próximos pasos en la parada Optymo configurada."
+      },
+      "icon": "bus",
       "action_timeout_seconds": 15
     }
-  ]
+  ],
+  "countries": ["FR"]
 }

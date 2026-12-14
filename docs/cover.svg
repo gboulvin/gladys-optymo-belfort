@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0a328c"/>
+  <circle cx="680" cy="90" r="200" fill="#133fa5"/>
+  <rect y="410" width="800" height="124" fill="#082a75"/>
+  <rect y="466" width="800" height="8" fill="#ddde3a"/>
+  <!-- bus -->
+  <g transform="translate(200 80)">
+    <rect x="0" y="0" width="400" height="230" rx="36" fill="#ddde3a"/>
+    <rect x="28" y="30" width="86" height="80" rx="10" fill="#0a328c"/>
+    <rect x="128" y="30" width="86" height="80" rx="10" fill="#0a328c"/>
+    <rect x="228" y="30" width="86" height="80" rx="10" fill="#0a328c"/>
+    <rect x="328" y="30" width="48" height="150" rx="10" fill="#0a328c"/>
+    <rect x="0" y="140" width="320" height="16" fill="#0a328c" opacity="0.25"/>
+    <circle cx="92" cy="230" r="38" fill="#082a75"/>
+    <circle cx="92" cy="230" r="16" fill="#c8c8c8"/>
+    <circle cx="300" cy="230" r="38" fill="#082a75"/>
+    <circle cx="300" cy="230" r="16" fill="#c8c8c8"/>
+  </g>
+  <text x="400" y="430" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Optymo Belfort</text>
+  <text x="400" y="510" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ddde3a">Gladys Assistant</text>
+</svg>

@@ -1,6 +1,6 @@
 # Optymo Belfort
 
-Réseau de Belfort
+Follow the next buses of the Optymo network (Belfort, France) in Gladys. The data comes from the public Optymo real-time service (cloud): no account and no API key are needed.
 
 ## Installation
 
@@ -10,11 +10,24 @@ Réseau de Belfort
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Stop code**: the code of your stop, as in the address of the Optymo real-time page (`ar=...`), for example `gare`.
+- **Line** (optional): only follow one line at this stop.
+- **Alert threshold**: minutes before arrival that fire the _Bus approaching_ trigger (5 by default).
+- **Refresh interval**: how often the stop is read (one minute minimum).
+
+The **Test the stop** button checks that Optymo answers for your stop.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The integration creates one device for the configured stop, with two sensors: **Next bus in** (minutes, with history) and **Next bus** (line and destination). A bus shown as "A l'approche" counts as 0 minutes. When no bus is announced, the minutes keep their last value.
+
+## Scenes and dashboards
+
+- **Trigger "Bus approaching"**: fires once when the next bus gets within the alert threshold. Filter by stop or line; the scene gets the stop, line, destination and minutes left.
+- **Action "Get the next bus"**: looks up the next bus of any stop (default: the configured one) and returns whether one was found, the minutes left, the line and the destination.
+- **Widget "Next buses"**: lists the next passages of the stop on your dashboard, with a refresh button.
 
 ## Help
 
