@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - First version of the Optymo Belfort integration: a bus-stop device (minutes before the next bus, line and destination) read from the public Optymo real-time service (cloud, France).
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, the Open-Meteo example and their tests, scenes and widget from the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-optymo-belfort/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-optymo-belfort/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-optymo-belfort/releases/tag/v1.1.0
