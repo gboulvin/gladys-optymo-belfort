@@ -36,18 +36,22 @@ function decodeEntities(text) {
     .trim();
 }
 
+// Date formatters hold native memory the GC does not see: build this one once
+// and reuse it, instead of at every call.
+const CLOCK_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  timeZone: TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
 /**
  * Minutes between `now` and a "HH:MM" departure shown in Belfort time.
  * A time earlier than now means tomorrow.
  */
 export function minutesUntil(clock, now = new Date()) {
   const [hours, minutes] = clock.split(':').map(Number);
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: TIME_ZONE,
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(now);
+  const parts = CLOCK_FORMAT.formatToParts(now);
   const nowHours = Number(parts.find((p) => p.type === 'hour').value);
   const nowMinutes = Number(parts.find((p) => p.type === 'minute').value);
   const delta = hours * 60 + minutes - (nowHours * 60 + nowMinutes);
